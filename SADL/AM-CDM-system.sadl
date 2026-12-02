@@ -3,8 +3,8 @@ uri "http://kdl.ge.com/AM-CDM-system" alias AM-CDM-system version "$Revision:$ L
 import "http://kdl.ge.com/AM-CDM-process".
 
 System (note "Collection of interconnected components that are organized and interact to realize one or more functions.") is a class,
-	described by systemID (note "Unique identifier of the system.") with a single value of type string,
-	described by systemName (note "Name of the system.") with a single value of type string,
+	described by systemID (note "Identifier that designates exactly one instance of a system, and is used to differentiate that instance from all other instances.") with a single value of type string,
+	described by systemName (note "Human readable designation of the system.") with a single value of type string,
 	described by systemPurchaseDate (note "Purchase date of the system.") with a single value of type dateTime,
 	described by systemOwner (note "Owning organization of the system.") with a single value of type Organization,
 	described by systemLocation (note "Location where the system is installed.") with a single value of type Address,
@@ -177,8 +177,8 @@ SystemCalibrationData (note "Data associated with the calibration of a system.")
 	described by calibrationDataResults (note "Results of the equipment calibration (files, etc.).") with a single value of type Document.
 
 Software (note "Collection of computer-readable instructions and associated data that direct the operation of a system.") is a class,
-	described by softwareName (note "Supplier name of the software.") with a single value of type string,
-	described by softwareID (note "Unique identifier of the software.") with a single value of type string,
+	described by softwareName (note "Human readable designation of the software.") with a single value of type string,
+	described by softwareID (note "Identifier that designates exactly one instance of software, and is used to differentiate that instance from all other instances.") with a single value of type string,
 	described by softwareVendor (note "Vendor of the software.") with a single value of type Organization,
 	described by softwareVersion (note "Version number of the software.") with a single value of type string,
 	described by softwareConfigurationSettingsFile (note "File representing the specific software settings used.") with a single value of type Document,

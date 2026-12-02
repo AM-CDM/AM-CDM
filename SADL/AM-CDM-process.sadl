@@ -3,7 +3,7 @@ uri "http://kdl.ge.com/AM-CDM-process" alias AM-CDM-process version "$Revision:$
 import "http://kdl.ge.com/AM-CDM-material".
 
 ProcessHistory (note "(Elucidation) A history is a process that is the sum of the totality of processes taking place in the spatiotemporal region occupied by the material part of a material entity [BFO].") is a class,
-	described by processHistoryID (note "Globally unique identifier assigned to a specific process history.") with a single value of type string,
+	described by processHistoryID (note "Identifier that designates exactly one instance of a process history, and is used to differentiate that instance from all other instances.") with a single value of type string,
 	described by orderedProcessStep (note "Process steps, performed in an ordered sequence, that make up the process history.") with values of type IndexedProcessStep.
 
 IndexedProcessStep (note "Process step paired with an index that fixes its position within an ordered sequence.") is a class,
@@ -11,7 +11,7 @@ IndexedProcessStep (note "Process step paired with an index that fixes its posit
 	described by processStep (note "Process step corresponding to the given index position.") with a single value of type ProcessStep.
 
 ProcessStep (note "Step within a process.") is a class,
-	described by processName (note "Human-readable name which designates this process step.") with a single value of type string,
+	described by processName (note "Human readable designation of the process step.") with a single value of type string,
 	described by processPersonnel (note "Individuals who are primarily in charge of the execution of the process step.") with values of type Person,
 	described by processOrganization (note "Organization which is primarily in charge of the execution of the process step.") with a single value of type Organization,
 	described by processAddress (note "Address where the process is performed.") with a single value of type Address,
