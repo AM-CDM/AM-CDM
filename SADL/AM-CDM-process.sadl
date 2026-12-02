@@ -8,9 +8,9 @@ ProcessHistory (note "(Elucidation) A history is a process that is the sum of th
 
 IndexedProcessStep (note "Process step paired with an index that fixes its position within an ordered sequence.") is a class,
 	described by indexStep (note "Time-ordered position of a process step within the sequence.") with a single value of type int,
-	described by processStep (note "Planned process step corresponding to the given index position.") with a single value of type ProcessStep.
+	described by processStep (note "Process step corresponding to the given index position.") with a single value of type ProcessStep.
 
-ProcessStep (note "Process step that is prescribed in advance by a specification.") is a class,
+ProcessStep (note "Step within a process.") is a class,
 	described by processName (note "Human-readable name which designates this process step.") with a single value of type string,
 	described by processPersonnel (note "Individuals who are primarily in charge of the execution of the process step.") with values of type Person,
 	described by processOrganization (note "Organization which is primarily in charge of the execution of the process step.") with a single value of type Organization,
@@ -18,10 +18,10 @@ ProcessStep (note "Process step that is prescribed in advance by a specification
 	described by processStartTime (note "Time when process step starts.") with a single value of type dateTime,
 	described by processEndTime (note "Time when process step ends.") with a single value of type dateTime,
 	described by processStepSpecification (note "Prescribed specification governing how the process step is performed.") with a single value of type ProcessStepSpecification,
-	described by processStepData (note "Data which describes the execution of this process including process monitoring data and real-time control information.") with a single value of type ProcessStepData,
-	described by childProcessSteps (note "Sub-processes that are fully contained within the parent planned process step." ) with values of type IndexedProcessStep.
+	described by processStepData (note "Data which describes the execution of this process step including process monitoring data and real-time control information.") with a single value of type ProcessStepData,
+	described by childProcessSteps (note "Sub-processes that are fully contained within the parent process step." ) with values of type IndexedProcessStep.
 
-IndexedProcessStep (note "Planned process step paired with an index that fixes the order in which it is performed.") is a class,
+IndexedProcessStep (note "Process step paired with an index that fixes the order in which it is performed.") is a class,
 	described by indexPlannedStep (note "Time-ordered position at which the specified process is performed.") with a single value of type int,
 	described by processStepSpecification (note "Prescribed specification governing how the process step is performed.") with a single value of type ProcessStepSpecification.
 
@@ -30,7 +30,7 @@ ProcessStepSpecification (note "Prescription of the manner in which a planned pr
 	described by specProcedure (note "Procedures which should be followed when the process step is run.") with values of type Document,
 	described by specControlPlan (note "Documents that describe the methods taken to ensure the quality control of the process step to ensure the outputs meet the requirements.") with values of type Document,
 	described by specControlPlanObjective (note "Information content entities that prescribe what the outcome of the process step should be.") with values of type Document,
-	described by childProcessStepSpecification (note "Specifications for sub-processes fully contained within the parent planned process step.") with values of type IndexedProcessStep.
+	described by childProcessStepSpecification (note "Specifications for sub-processes fully contained within the parent process step.") with values of type IndexedProcessStep.
 
 HTProcessStepSpecification (note "Specification for a thermal heat-treatment process step.") is a type of ProcessStepSpecification.
 HIPProcessStepSpecification (note "Specification for a hot isostatic pressing process step.") is a type of ProcessStepSpecification.
