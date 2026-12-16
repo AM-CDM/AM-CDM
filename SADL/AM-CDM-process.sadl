@@ -21,16 +21,16 @@ ProcessStep (note "Step within a process.") is a class,
 	described by processStepData (note "Data which describes the execution of this process step including process monitoring data and real-time control information.") with a single value of type ProcessStepData,
 	described by childProcessSteps (note "Sub-processes that are fully contained within the parent process step." ) with values of type IndexedProcessStep.
 
-IndexedProcessStep (note "Process step paired with an index that fixes the order in which it is performed.") is a class,
-	described by indexPlannedStep (note "Time-ordered position at which the specified process is performed.") with a single value of type int,
-	described by processStepSpecification (note "Prescribed specification governing how the process step is performed.") with a single value of type ProcessStepSpecification.
+IndexedPlannedProcessStep (note "Process step specification assigned a position in a planned process sequence.") is a class,
+	described by indexPlannedStep (note "Ordinal position of the planned process step within the sequence.") with a single value of type int,
+	described by processStepSpecification (note "Specification prescribing the manner in which a planned process step is to be performed.") with a single value of type ProcessStepSpecification.
 
-ProcessStepSpecification (note "Prescription of the manner in which a planned process step is to be performed.") is a class,
+ProcessStepSpecification (note "Specification prescribing the manner in which a planned process step is to be performed.") is a class,
 	described by specStandard (note "Standards with which the process step is required to comply.") with values of type Document,
 	described by specProcedure (note "Procedures which should be followed when the process step is run.") with values of type Document,
 	described by specControlPlan (note "Documents that describe the methods taken to ensure the quality control of the process step to ensure the outputs meet the requirements.") with values of type Document,
 	described by specControlPlanObjective (note "Information content entities that prescribe what the outcome of the process step should be.") with values of type Document,
-	described by childProcessStepSpecification (note "Specifications for sub-processes fully contained within the parent process step.") with values of type IndexedProcessStep.
+	described by childProcessStepSpecification (note "Specifications for sub-processes fully contained within the parent process step.") with values of type IndexedPlannedProcessStep.
 
 HTProcessStepSpecification (note "Specification for a thermal heat-treatment process step.") is a type of ProcessStepSpecification.
 HIPProcessStepSpecification (note "Specification for a hot isostatic pressing process step.") is a type of ProcessStepSpecification.
